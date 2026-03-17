@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #f8faff);
+    color: #333;
+    overflow-x: hidden;
+  }
+
+  header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 2s ease;
+  }
+
+  header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+
+  header p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+  section {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    margin: 15px 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+  }
+
+  .card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fun-buttons button {
+    margin: 10px;
+  }
+
+  footer {
+    padding: 40px;
+    text-align: center;
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Hey Neelothi❤️</h1>
+  <p>I didn’t know how to say this normally... so I made this</p>
+  <button class="btn" onclick="scrollToSection()">See more</button>
+</header>
+
+<section id="about">
+  <h2>Something About You</h2>
+  <div class="card">You have this way of making everything feel lighter.</div>
+  <div class="card">Talking to you is honestly one of my favorite things.</div>
+  <div class="card">You’re not just special… you’re different in a really good way.</div>
+</section>
+
+<section>
+  <h2>Random Truths</h2>
+  <div class="card">I catch myself smiling at my phone because of you.</div>
+  <div class="card">You’ve become a small but really important part of my day.</div>
+</section>
+
+<section>
+  <h2>Okay, one question...</h2>
+  <p>Do you think there’s something between us? 👀</p>
+  <div class="fun-buttons">
+    <button class="btn" onclick="yesClick()">Maybe ❤️</button>
+    <button class="btn" id="noBtn" onmouseover="moveButton()">No 🙈</button>
+  </div>
+  <p id="response"></p>
+</section>
+
+<footer>
+  I didn’t make this to impress you... I made it because you matter to me ❤️
+</footer>
+
+<script>
+function scrollToSection() {
+  document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+}
+
+function yesClick() {
+  document.getElementById('response').innerText = "That just made my day ❤️";
+}
+
+function moveButton() {
+  const btn = document.getElementById('noBtn');
+  btn.style.position = 'absolute';
+  btn.style.top = Math.random() * window.innerHeight + 'px';
+  btn.style.left = Math.random() * window.innerWidth + 'px';
+}
+
+// Scroll animation
+const cards = document.querySelectorAll('.card');
+window.addEventListener('scroll', () => {
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 50) {
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
